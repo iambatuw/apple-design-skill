@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mira — Explore products</title>
+<link rel="preload" href="core.png" as="image">
+<link rel="stylesheet" href="web.css">
+<link rel="stylesheet" href="motion.css">
+<link rel="stylesheet" href="site.css">
+<link rel="stylesheet" href="gallery.css">
+<link rel="stylesheet" href="buds.css">
+<script defer src="store.js"></script>
+<script defer src="motion.js"></script><script defer src="gallery.js"></script>
+<script defer src="buds.js"></script>
+<link rel="stylesheet" href="liquid.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="aw-bar" data-glass="rail">
+<nav class="aw-rail" aria-label="Main navigation">
+<a class="mark" href="#main" aria-label="Mira home"><svg viewBox="0 0 32 28" width="25" height="24" fill="currentColor"><path d="M0 24 9 5q3-6 6 0l1 2-8 17zm12 0 9-19q3-6 6 0l5 19h-7l-2-9-4 9z"/></svg></a>
+<div id="links"></div>
+<button data-action="search" aria-label="Search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button>
+<button data-action="bag" aria-label="Bag"><svg viewBox="0 0 24 24"><rect x="4" y="7" width="16" height="15" rx="2"/><path d="M8 7V5a4 4 0 0 1 8 0v2"/></svg><span id="badge" hidden></span></button>
+<button class="mobile" data-action="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M3 9h18M3 15h18"/></svg></button>
+</nav>
+</header>
+<main id="main" class="aw-stack"></main>
+<footer><div class="inner">
+<p>Mira is a fictional brand. All prices and specifications are examples. No orders are placed.</p>
+<div id="groups"></div>
+<div class="legal"><span>© 2026 Mira</span><button data-action="privacy">Privacy</button><span>United States</span></div>
+</div></footer>
+<dialog aria-labelledby="heading"><button class="close aw-float" data-glass="lens" aria-label="Close" data-action="close">×</button><div id="panel"></div></dialog>
+<noscript>Enable JavaScript to view the products.</noscript>
+</body></html>

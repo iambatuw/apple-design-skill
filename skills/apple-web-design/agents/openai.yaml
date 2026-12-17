@@ -1,0 +1,4 @@
+interface:
+  display_name: "Apple Web Design"
+  short_description: "Build Apple-style sites with layered Liquid Glass controls"
+  default_prompt: "Use $apple-web-design to build a responsive product page with Liquid Glass controls and existing brand imagery."

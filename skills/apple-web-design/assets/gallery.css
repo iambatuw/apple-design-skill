@@ -1,0 +1,36 @@
+/* Use after web.css. Keep glass on the controls, outside the animated slides. */
+.aw-highlights {position:relative; isolation:isolate; overflow:hidden; border-radius:28px}
+.aw-highlights [data-slide] {position:absolute; inset:0; opacity:1}
+.aw-highlights [data-slide][aria-hidden="true"] {opacity:0;pointer-events:none}
+.aw-controls {position:absolute; inset:auto 0 24px; display:flex; justify-content:center; gap:12px}
+.aw-controls .aw-float {
+  background:#e8e8ed; color:#171719; height:56px; padding:0 10px; border:0;
+  box-shadow:inset 0 1px 1px #ffffff80,0 2px 8px #0001;
+}
+@supports ((backdrop-filter:blur(7px)) or (-webkit-backdrop-filter:blur(7px))) {
+  .aw-controls .aw-float:not([data-solid="true"]) {
+    background:rgb(232 232 237 / .7);
+    -webkit-backdrop-filter:blur(7px);
+    backdrop-filter:blur(7px);
+  }
+}
+.aw-controls button {cursor:pointer; display:grid; place-items:center; color:inherit; border:0}
+.aw-controls [data-play] {width:56px; font-size:18px}
+.aw-controls [data-play]::before {content:""; width:6px; height:16px; border-inline:4px solid currentColor}
+.aw-controls [data-paused="true"]::before {width:0;height:0;border:8px solid transparent;border-left:13px solid currentColor;border-right:none;margin-left:3px}
+.aw-controls [data-dot] {background:none;width:44px;height:44px;padding:0}
+.aw-controls [data-dot] span {display:block;overflow:hidden;width:9px;height:9px;border-radius:99px;background:#2229}
+.aw-controls [aria-current="true"] span {width:38px;background:#2224}
+.aw-controls i {display:block;width:100%;height:100%;background:#19191b;transform-origin:left}
+.aw-controls [aria-current="false"] i {visibility:hidden}
+.aw-controls button:focus-visible {outline:3px solid #0653ab;outline-offset:-3px;border-radius:22px}
+@media(prefers-reduced-motion:no-preference){
+  .aw-highlights [data-slide] {transition:opacity .6s ease}
+  .aw-controls [data-dot] span {transition:width .32s ease}
+  .aw-highlights[data-visible="true"] .aw-controls>* {animation:aw-pop .4s cubic-bezier(.3,2,.5,1)}
+  @keyframes aw-pop {from {opacity:0;transform:translateY(6px) scale(.94)} to {opacity:1;transform:none}}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active){
+  .aw-controls .aw-float:not([data-solid="true"]) {background:#e8e8ed;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+  .aw-controls [aria-current="true"] span {outline:2px solid currentColor}
+}

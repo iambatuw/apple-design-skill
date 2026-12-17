@@ -1,0 +1,68 @@
+/* Load last, after web.css, motion.css and gallery.css. */
+:is(.aw-bar,.aw-float)[data-glass] {
+  --glass-tint: 247 249 255;
+  --glass-ink: #13151b;
+  --glass-blur: 18px;
+  --glass-alpha: .56;
+  --glass-shine: .45;
+  --glass-depth: 0 6px 24px #08132c20,0 1px 3px #08132c14;
+  background: rgb(var(--glass-tint));
+  color: var(--glass-ink);
+  box-shadow: var(--glass-depth);
+}
+:is(.aw-bar,.aw-float)[data-glass][data-tone="dark"] {
+  --glass-tint: 11 15 25;
+  --glass-ink: #fff;
+  --glass-alpha: .66;
+  --glass-shine: .2;
+}
+.aw-bar[data-glass="rail"] {
+  --glass-blur: 24px;
+  --glass-depth: 0 1px 0 #0718331a,0 3px 16px #0e1f3909;
+}
+.aw-float[data-glass="lens"] {--glass-blur: 11px}
+.aw-float[data-glass="dock"] {--glass-blur: 22px}
+.aw-bar[data-glass="rail"][data-floating] {
+  top: max(12px,env(safe-area-inset-top));
+  width: min(1024px,calc(100% - 24px));
+  margin-inline:auto;
+  border-radius: 32px;
+  --glass-depth: 0 8px 28px #0b21461c,0 1px 4px #0b214614;
+}
+.aw-bar[data-floating] .aw-rail { padding-top:0 }
+@supports ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))) {
+  :is(.aw-bar,.aw-float)[data-glass]:not([data-solid="true"]) {
+    background-color:rgb(var(--glass-tint) / var(--glass-alpha));
+    background-image:
+      radial-gradient(ellipse 65% 80% at var(--aw-x,26%) 0%,rgb(255 255 255 / var(--glass-shine)),transparent 84%),
+      linear-gradient(155deg,#ffffff17,transparent 42%,#00000005 75%,#ffffff14);
+    -webkit-backdrop-filter:saturate(1.8) blur(var(--glass-blur));
+    backdrop-filter:saturate(1.8) blur(var(--glass-blur));
+    box-shadow:inset 0 1px 0 #ffffffa6,inset 0 -1px 0 #ffffff45,var(--glass-depth);
+  }
+  .aw-bar[data-glass][data-floating]:not([data-solid="true"]),
+  .aw-float[data-glass]:not([data-solid="true"]) {
+    box-shadow:inset 0 0 0 1px #ffffff52,inset 1px 1.5px 1px #ffffffb5,
+      inset -1px -1.5px 2px #ffffff57,inset 0 -5px 9px #081c3910,var(--glass-depth);
+  }
+}
+.aw-float[data-glass]:focus-visible {
+  outline:3px solid #096acf;
+  outline-offset:3px;
+}
+@media (prefers-reduced-motion:no-preference) {
+  button.aw-float[data-glass] {transition:scale .2s ease,box-shadow .2s ease}
+  button.aw-float[data-glass]:active {scale:.96}
+  .aw-bar[data-glass] {transition:color .24s,background-color .24s}
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  :is(.aw-bar,.aw-float)[data-glass]:not([data-solid="true"]),
+  :is(.aw-bar,.aw-float)[data-glass][data-solid="true"] {
+    background:rgb(var(--glass-tint));
+    -webkit-backdrop-filter:none;
+    backdrop-filter:none;
+    box-shadow:none;
+    outline:1px solid currentColor;
+  }
+  :is(.aw-bar,.aw-float)[data-glass]:focus-visible {outline:3px solid currentColor}
+}

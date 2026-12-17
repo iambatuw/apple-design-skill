@@ -1,0 +1,125 @@
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 "Helvetica Neue",Arial,sans-serif;color:#1d1d1f}
+button,a,select,input{color:inherit;font:inherit}
+a{text-decoration:none}
+button{border:0;background:none;padding:0;cursor:pointer}
+button,a{touch-action:manipulation}
+.skip{position:fixed;top:-90px;z-index:30;background:white;padding:12px}
+.skip:focus{top:0}
+nav a,nav button{min-height:44px;display:flex;align-items:center;justify-content:center;position:relative}
+nav.aw-rail{font:12px Arial,sans-serif;gap:2.5%}
+nav button{min-width:32px}
+nav button svg{fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;width:19px}
+#badge{position:absolute;top:22px;right:0;background:black;color:white;padding:1px 4px;border-radius:20px;font-size:10px}
+#links{display:flex;flex:1;justify-content:space-around;gap:6px}
+#links>*:hover,footer :is(button,a):hover{color:#06c;text-decoration:underline}
+.mobile{display:none}
+.aw-stage{position:relative;overflow:clip;display:flex;flex-direction:column;align-items:center;isolation:isolate}
+.aw-title,.aw-deck,.aw-cta{font-family:"Helvetica Neue",Arial,sans-serif}
+.aw-title{letter-spacing:-.042em}
+.aw-deck{letter-spacing:-.022em}
+.aw-cta{letter-spacing:-.012em}
+#p1 .aw-deck{max-width:42ch}
+#p1 .aw-cta[data-outline]:hover{background:#06c}
+.art{aspect-ratio:1;width:100%;background-image:url(core.png);background-size:201% 201%;background-repeat:no-repeat;mix-blend-mode:multiply;flex:none}
+.p4,.p5,.p6,.p7{background-image:url(more.png)}
+.p0{mask-image:linear-gradient(90deg,transparent,#000 4% 96%,transparent),linear-gradient(transparent,#000 4% 97%,transparent);mask-composite:intersect}
+.p1,.p5{background-position:100% 0}
+.p2,.p6{background-position:0 100%}
+.p3,.p7{background-position:100% 100%}
+.visual{width:min(94%,340px);margin:auto 0;mix-blend-mode:multiply;pointer-events:none}
+#p0 .visual{width:min(850px,95vw);margin:8px 0 0}
+#p0,#p1{height:692px;min-height:0;padding-bottom:0}
+#p1 .visual{width:min(570px,98vw);mix-blend-mode:screen;margin:-30px 0 0}
+#p1 .art{mix-blend-mode:normal}
+.copy{position:relative;z-index:1;flex:none}
+#p4{background:linear-gradient(#d8effe,#f8fcff)}
+#p5{background:#f4f1fa}
+#p6{background:#fff}
+#p7{background:#fbf4ed}
+.aw-pair .aw-stage{padding-bottom:16px;gap:18px}
+.aw-pair .aw-deck{font-size:clamp(18px,1.6vw,21px)}
+.lens{position:absolute;bottom:26px;gap:8px;font-weight:600;font-size:15px;padding:9px 17px 9px 10px;min-height:48px}
+.lens span{background:#06c;color:white;border-radius:50%;width:27px;line-height:27px;font-size:21px}
+footer{background:#f5f5f7;color:#55555a;padding:24px 20px;font-size:13px}
+.inner{max-width:980px;margin:auto}
+#groups,.legal{border-top:1px solid #ccc;display:flex;justify-content:space-between;padding-top:18px;margin-top:20px}
+summary{color:#1d1d1f;cursor:pointer;font-weight:600}
+footer details>*{display:block;padding:5px 0}
+footer summary{display:list-item}
+body:has(dialog[open]){overflow:hidden}
+dialog{border:none;color:inherit;border-radius:30px;width:min(94%,560px);max-height:88dvh;padding:0;overscroll-behavior:contain}
+dialog::backdrop{background:#10101565;backdrop-filter:blur(9px)}
+#panel{padding:42px 32px 36px}
+.close{float:right;position:sticky;top:10px;margin:10px 10px -54px 0;justify-content:center;width:44px;height:44px;font-size:27px;z-index:3}
+#heading{font-size:32px;letter-spacing:-.04em;margin:0 32px 24px 0;outline:none}
+#panel>.art{width:min(62%,230px);margin:auto;border-radius:15px}
+.row{display:flex;align-items:center;gap:15px;width:100%;padding:14px 0;border-bottom:1px solid #eee;text-align:left}
+.row .art{width:56px;border-radius:8px}
+.row span{flex:1;font-weight:600}
+.row small{display:block;color:#595961;font-weight:400}
+.row strong{font-size:14px;white-space:nowrap}
+button.row:hover{color:#06c}
+#panel .aw-cta{--label:1rem;--pad:20px}
+.qty{width:44px;height:44px;font-size:20px;background:#f5f5f7;border-radius:50%;margin-top:8px}
+select,input{padding:12px;border-radius:14px;border:1px solid #888;background:white;margin:4px 6px 12px 0}
+input{width:100%}
+#panel details{padding:16px 0}
+#panel summary{min-height:32px}
+[data-view=menu] #panel>:is(button,a){display:block;font-size:24px;font-weight:600;min-height:44px}
+#crop{overflow:hidden;aspect-ratio:1;border-radius:20px}
+#crop[data-step="1"] .art{transform:translate(55%,46%) scale(2.15)}
+#crop[data-step="2"] .art{transform:translate(1%,57%) scale(2.15)}
+#crop[data-step="3"] .art{transform:translate(-55%,55%) scale(2.15)}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.tools button{font-size:28px;width:48px;height:48px;justify-content:center}
+@media(prefers-reduced-motion:no-preference){
+ html{scroll-behavior:smooth}
+ #crop .art{transition:transform .55s cubic-bezier(.22,.7,.22,1)}
+ dialog[open] #panel{animation:aw-enter .28s ease-out}
+ .lens{animation:aw-enter .42s .28s ease-out backwards}
+}
+@media(max-height:780px) and (min-width:1069px){
+ #p0,#p1{height:580px}
+ #p0 .visual{width:720px}
+ #p1 .visual{width:445px}
+}
+@media(max-width:1068px){
+ #p0,#p1{height:650px}
+ #p0 .visual{max-width:760px}
+ #p1 .visual{width:525px}
+ .aw-pair .visual{max-width:276px}
+}
+@media(max-width:833px){
+ .mobile{display:flex}
+ #links{display:none}
+ .mark{margin-right:auto}
+ header nav button{width:44px}
+ nav.aw-rail{gap:0;padding-right:6px}
+ #groups{display:block;padding-top:0}
+ footer summary{padding:14px 0}
+ footer details{border-bottom:1px solid #ddd}
+ footer details :is(a,button){padding:10px 0}
+}
+@media(max-width:734px){
+ #p0,#p1{height:auto;min-height:500px}
+ #p0 .visual{width:min(105vw,570px);height:306px;margin-top:23px}
+ #p1 .visual{width:min(96vw,455px);margin:auto 0;height:min(83vw,385px)}
+ #p1 .aw-deck{max-width:24ch}
+ .lens{bottom:18px}
+ .aw-title{letter-spacing:-.035em}
+ .aw-pair .visual{max-width:285px}
+ #panel{padding:36px 18px 26px}
+ #heading{font-size:26px}
+ .row{gap:8px;font-size:14px}
+ .row .art{width:40px}
+ .row strong{font-size:12px}
+ .aw-actions{gap:10px}
+}
+@media(max-width:365px){.aw-cta{padding-inline:11px}.row .art{display:none}}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){dialog::backdrop{background:#444;backdrop-filter:none}}
+
+#crop{position:relative}
+.tools.aw-float{position:relative;display:flex;margin:-72px auto 12px;max-width:285px;padding:4px;gap:6px}
+.tools .stepper{border-radius:50%;background:#ffffff59}
+.tools .stepper:active{background:#ffffffa8}

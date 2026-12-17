@@ -1,0 +1,20 @@
+/* Pair with web.css. Apply aw-liquid to an aw-float button. */
+.aw-float.aw-liquid:not([data-solid="true"]) {
+  border: 1px solid rgb(255 255 255 / .55);
+  background-image: radial-gradient(ellipse at var(--aw-x,25%) 0%,#ffffff85,transparent 65%);
+  box-shadow: inset 0 1px 1px #ffffffa6, inset 0 -1px 2px #0001, 0 4px 18px #0002;
+}
+.aw-float.aw-liquid:not([data-solid="true"]):hover { box-shadow: inset 0 1px 3px white, 0 5px 22px #0003; }
+@media (prefers-reduced-transparency:reduce),(forced-colors:active),(prefers-contrast:more) {
+  .aw-float.aw-liquid:not([data-solid="true"]), .aw-float.aw-liquid:not([data-solid="true"]):hover { background-image:none; box-shadow:none; border:1px solid currentColor; }
+}
+@keyframes aw-enter {
+  from { opacity:0; transform:translateY(18px); }
+  to { opacity:1; transform:translateY(0); }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .aw-float.aw-liquid:not([data-solid="true"]) { transition:transform 180ms ease, box-shadow 180ms ease; }
+  .aw-float.aw-liquid:active { transform:scale(.965); }
+  .aw-cta { transition:background-color 160ms ease,color 160ms ease; }
+  [data-reveal].aw-enter { animation:aw-enter 580ms cubic-bezier(.2,.75,.2,1) both; }
+}

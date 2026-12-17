@@ -1,0 +1,33 @@
+/* Overtone chapter geometry. The host provides artwork, text and layout. */
+[data-aw="hero"] {position:relative;height:214svh}
+[data-aw="film"] {height:178svh}
+[data-aw="pin"] {position:sticky;top:0;height:100svh;overflow:clip;isolation:isolate}
+[data-aw="product"] {translate:var(--aw-x-shift,0) var(--aw-y-shift,0)}
+[data-aw="picker"] {translate:var(--aw-x-shift,0) 0}
+[data-aw="turn"] {transform:rotate(calc(-14deg + 24deg * var(--aw-p,0))) scale(calc(1 + .115 * var(--aw-p,0)))}
+[data-aw="front"] {opacity:calc(1 - var(--aw-cross,0));transform:scaleX(calc(1 - .5 * var(--aw-cross,0)))}
+[data-aw="side"] {opacity:var(--aw-cross,0);transform:scaleX(calc(1.45 - .45 * var(--aw-cross,0)))}
+[data-aw="shadow"] {opacity:calc(1 - .5 * var(--aw-p,0))}
+[data-aw="copy"],[data-aw="cue"] {opacity:calc(1 - var(--aw-fade,0))}
+[data-aw="copy"] {translate:0 calc(-65px * var(--aw-fade,0))}
+[data-aw="second"] {opacity:var(--aw-second,0);translate:0 calc(95px - 95px * var(--aw-p,0))}
+[data-aw="parallax"] {transform:translateY(calc(-95px * var(--aw-p,0))) scale(calc(1 + .35 * var(--aw-p,0)))}
+[data-aw="photo"] {clip-path:inset(calc(9% * var(--aw-mask,0)) round calc(55px * var(--aw-mask,0)))}
+[data-aw="photo"] img {transform:scale(calc(1.28 - .28 * var(--aw-q,1)))}
+[data-aw="caption"] {opacity:var(--aw-caption,1);translate:0 calc(100px - 100px * var(--aw-caption,1))}
+[data-aw="card"] {opacity:var(--aw-card,1);translate:0 calc(105px - 105px * var(--aw-card,1))}
+.aw-bar[data-glass="rail"][data-story-rail] {
+  --glass-alpha:.52;
+  --glass-depth:0 12px 30px #0b21461f,0 1px 3px #08132c18;
+}
+.aw-bar[data-glass="rail"][data-story-rail][data-tone="dark"] {--glass-alpha:.7}
+@media(max-width:790px){[data-aw="hero"]{height:205svh}}
+@media(prefers-reduced-motion:reduce),(max-height:620px){
+  [data-aw="hero"],[data-aw="film"] {height:auto}
+  /* A percentage-height frame with absolutely positioned children needs a
+     definite containing height even after sticky scrolling is disabled. */
+  [data-aw="pin"] {position:relative;height:max(100svh,var(--aw-min-height,0px))}
+  [data-aw="film"] [data-aw="pin"] {height:auto;min-height:max(100svh,var(--aw-min-height,0px))}
+  [data-aw="second"],[data-aw="cue"] {display:none}
+  [data-aw="turn"] {transform:none}
+}
